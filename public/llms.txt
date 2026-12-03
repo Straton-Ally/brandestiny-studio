@@ -1,0 +1,31 @@
+# Brandestiny
+
+> Brandestiny Ltd is an award-winning digital design and software engineering studio established in 2014, operating from Doncaster, UK and Sherman Oaks, USA. We build brand identities, conversion-focused websites, mobile apps, SaaS platforms, custom CRM and ERP systems, DevOps cloud automation, technical SEO architectures, and social media campaigns.
+
+Brandestiny Ltd (UK Company Number 16558368) works directly with founders, product teams, and growing enterprises without agency bloat. Contact: `info@brandestiny.co` | UK: `+44 (020) 382-9286` (Suite 7, 12 Nether Hall Road, Doncaster, England, DN1 2PW) | US: `+1 (213) 993-0155` (15301 Ventura Blvd, Sherman Oaks, CA 91403, USA).
+
+## Core Pages
+
+- [Home](https://www.brandestiny.co.uk/): Studio overview, core capabilities, featured portfolio projects, our story since 2014, three-step delivery workflow, and verified client testimonials.
+- [Services](https://www.brandestiny.co.uk/services): Full catalog of nine core digital design, engineering, cloud, and growth services with expected outcomes and deliverables.
+- [Case Studies](https://www.brandestiny.co.uk/case-studies): Selected client work across websites, mobile apps, SaaS web apps, CRM/ERP software, DevOps, logo design, product design, and social media campaigns.
+- [Blog & Insights](https://www.brandestiny.co.uk/blog): Project stories and practical digital insights covering brand strategy, UX design, software architecture, and organic search growth.
+- [Let's Connect](https://www.brandestiny.co.uk/lets-connect): Book a free 30-minute discovery and strategy call or contact our UK and US offices directly.
+
+## Services
+
+- [Brand Identity Creation](https://www.brandestiny.co.uk/services#service-brand-identity): Logo systems, typography, color direction, brand guidelines, and launch materials.
+- [Website Design & Development](https://www.brandestiny.co.uk/services#service-website-design): Responsive UI, conversion-focused landing pages, motion systems, and production frontend builds.
+- [Mobile Apps](https://www.brandestiny.co.uk/services#service-mobile-apps): iOS and Android UI/UX design, onboarding flows, and interactive mobile product systems.
+- [Web Apps](https://www.brandestiny.co.uk/services#service-web-apps): Operational dashboards, admin panels, and scalable frontend architectures for web platforms.
+- [CRM & ERP Systems](https://www.brandestiny.co.uk/services#service-crm-erp): Custom sales pipelines, role-based dashboards, reporting interfaces, and business process automation.
+- [DevOps & Cloud Automation](https://www.brandestiny.co.uk/services#service-devops): CI/CD pipelines, cloud infrastructure, monitoring interfaces, and deployment automation.
+- [Technical SEO & Search Growth](https://www.brandestiny.co.uk/services#service-seo): Search strategy, metadata architecture, semantic content structure, and technical SEO implementation.
+- [SaaS Product Systems](https://www.brandestiny.co.uk/services#service-saas): Subscription product UX, onboarding, billing flows, and reusable multi-surface design systems.
+- [Social Media Management](https://www.brandestiny.co.uk/services#service-social-media): Branded campaign systems, content calendars, post templates, and digital marketing visuals.
+
+## Optional
+
+- [Privacy Policy](https://www.brandestiny.co.uk/privacy-policy): UK GDPR and Data Protection Act 2018 privacy notice for Brandestiny Ltd.
+- [Refund Policy](https://www.brandestiny.co.uk/refund-policy): Client refund eligibility, request procedures, timelines, and UK Consumer Rights Act 2015 compliance.
+- [XML Sitemap](https://www.brandestiny.co.uk/sitemap.xml): Canonical indexable URLs for search engine crawlers.

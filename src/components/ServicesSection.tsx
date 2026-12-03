@@ -31,9 +31,14 @@ const ServiceCard = ({ service, showDivider = true, onOpen }: ServiceCardProps) 
         <div className="w-5 h-5 rounded-full border border-white/30 transition-all duration-500 group-hover:scale-125 group-hover:border-white group-hover:bg-white" />
       </div>
 
-      <h3 className="relative z-10 font-display text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.1]">
-        {service.title}
-      </h3>
+      <div className="relative z-10">
+        <h3 className="font-display text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.1]">
+          {service.title}
+        </h3>
+        <p className="mt-3 max-w-sm text-xs md:text-sm leading-relaxed text-white/70 line-clamp-2">
+          {service.summary}
+        </p>
+      </div>
 
       {showDivider && (
         <div className="hidden md:block absolute top-0 right-0 w-[1px] h-full bg-white/10" />
@@ -56,10 +61,13 @@ const ServicesSection = () => {
           <h2 className="font-display text-white text-4xl md:text-5xl lg:text-6xl font-bold">
             Key Services
           </h2>
-          <div className="max-w-md">
+          <div className="max-w-xl space-y-4">
             <p className="text-white text-xl md:text-2xl font-medium leading-relaxed">
               This is what I focus on. <br />
               Additional services are available upon request.
+            </p>
+            <p className="text-white/60 text-sm md:text-base leading-relaxed">
+              Every discipline integrates brand strategy, responsive UI/UX, software architecture, cloud DevOps, and technical SEO so your digital presence performs as one cohesive system.
             </p>
           </div>
         </div>

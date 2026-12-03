@@ -10,21 +10,26 @@ import HowWeWork from "@/components/HowWeWork";
 import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import { usePageSeo } from "@/lib/seo";
 
 const Index = () => {
+  usePageSeo({ route: "/" });
+
   return (
     <SmoothScroll>
       <div className="min-h-screen overflow-x-hidden" style={{ background: "var(--black-2)" }}>
         <CustomCursor />
         <NavPill />
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <FeaturedProjects />
-        <OurStory />
-        <HowWeWork />
-        <Testimonials />
-        <CTASection />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <ServicesSection />
+          <FeaturedProjects />
+          <OurStory />
+          <HowWeWork />
+          <Testimonials />
+          <CTASection />
+        </main>
         <Footer />
       </div>
     </SmoothScroll>

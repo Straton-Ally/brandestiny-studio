@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
+import { usePageSeo } from "@/lib/seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -70,6 +71,7 @@ const refundSections = [
 ];
 
 const RefundPolicy = () => {
+  usePageSeo({ route: "/refund-policy" });
   const policySectionRef = useRef<HTMLElement>(null);
   const policyIntroRef = useRef<HTMLDivElement>(null);
 

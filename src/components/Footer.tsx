@@ -7,6 +7,7 @@ import clutchDevelopersBadge from "@/assets/badges/2025-4.webp";
 import brandBadge from "@/assets/badges/badge.svg";
 import barkTopRankedBadge from "@/assets/badges/eed43d03-5964-4024-956a-e4d48930ca49.png";
 import { sendNewsletterSignup } from "@/lib/newsletterEmail";
+import { FlagIcon } from "@/components/FlagIcon";
 
 const navLinks = [
   { label: "Work", href: "#projects" },
@@ -46,49 +47,6 @@ const badges = [
   { label: "Clutch Top Software Developers 2025", src: clutchDevelopersBadge, className: "max-h-20 md:max-h-24" },
   { label: "Google Cloud Next badge", src: brandBadge, className: "max-h-20 md:max-h-24" },
 ];
-
-const FlagIcon = ({ country }: { country: "uk" | "us" }) => {
-  if (country === "uk") {
-    return (
-      <svg viewBox="0 0 60 36" className="h-[18px] w-[30px] shrink-0 rounded-sm" aria-hidden="true">
-        <clipPath id="footer-uk-flag">
-          <rect width="60" height="36" rx="3" />
-        </clipPath>
-        <g clipPath="url(#footer-uk-flag)">
-          <rect width="60" height="36" fill="#012169" />
-          <path d="M0 0l60 36M60 0 0 36" stroke="#fff" strokeWidth="8" />
-          <path d="M0 0l60 36M60 0 0 36" stroke="#C8102E" strokeWidth="4" />
-          <path d="M30 0v36M0 18h60" stroke="#fff" strokeWidth="12" />
-          <path d="M30 0v36M0 18h60" stroke="#C8102E" strokeWidth="7" />
-        </g>
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 60 36" className="h-[18px] w-[30px] shrink-0 rounded-sm" aria-hidden="true">
-      <clipPath id="footer-us-flag">
-        <rect width="60" height="36" rx="3" />
-      </clipPath>
-      <g clipPath="url(#footer-us-flag)">
-        <rect width="60" height="36" fill="#fff" />
-        {Array.from({ length: 7 }).map((_, index) => (
-          <rect key={index} y={index * 5.54} width="60" height="2.77" fill="#B22234" />
-        ))}
-        <rect width="24" height="19.4" fill="#3C3B6E" />
-        {Array.from({ length: 18 }).map((_, index) => (
-          <circle
-            key={index}
-            cx={3.2 + (index % 6) * 3.6}
-            cy={3 + Math.floor(index / 6) * 5.4}
-            r="0.8"
-            fill="#fff"
-          />
-        ))}
-      </g>
-    </svg>
-  );
-};
 
 const ContactIcon = ({ icon }: { icon: string }) => {
   if (icon === "mail") return <Mail size={18} className="shrink-0 text-white/60" aria-hidden="true" />;

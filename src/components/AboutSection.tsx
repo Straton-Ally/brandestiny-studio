@@ -23,14 +23,12 @@ const AboutSection = () => {
             <span className="text-[#a0a0a0] font-grotesk text-xs uppercase tracking-[0.15em] mb-6 block">
               About the Studio
             </span>
-            <h2
+            <h1
               className="font-display text-white font-bold leading-[1.1] mb-12"
               style={{ fontSize: "clamp(2.2rem, 4vw, 4.2rem)" }}
             >
-              Award Winning
-              <br />
-              Design Studio
-            </h2>
+              Award Winning Brand &amp; Digital Design Studio
+            </h1>
           </div>
 
           <div className="flex flex-col gap-3 mt-6">
@@ -79,6 +77,14 @@ const AboutSection = () => {
             <br />
             <span className="text-[#a0a0a0]">POTENTIAL</span>
           </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 text-white/65 text-sm md:text-base leading-relaxed max-w-3xl">
+            <p>
+              Operating from Doncaster, UK and Sherman Oaks, USA since 2014, Brandestiny partners with ambitious founders and product leaders to create memorable brand identities, conversion-focused websites, and scalable digital platforms.
+            </p>
+            <p>
+              From iOS and Android mobile apps to custom SaaS web applications, CRM and ERP automation, DevOps cloud infrastructure, and technical SEO, every engagement pairs sharp creative direction with production-grade engineering.
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>

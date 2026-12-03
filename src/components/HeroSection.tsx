@@ -77,9 +77,9 @@ const DrawerCardContent = ({ item }: { item: DrawerItem }) => (
       <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
         {item.eyebrow}
       </p>
-      <h3 className="mt-1 text-lg md:text-xl font-bold leading-tight text-white">
+      <p className="mt-1 text-lg md:text-xl font-bold leading-tight text-white">
         {item.title}
-      </h3>
+      </p>
     </div>
   </>
 );
@@ -252,9 +252,9 @@ const HeroSection = () => {
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-white/40">
               Selected Work
             </p>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold leading-none text-white">
+            <p className="mt-3 text-3xl md:text-5xl font-bold leading-none text-white">
               Case Studies
-            </h2>
+            </p>
           </div>
           <DrawerCards items={workItems} onSelect={handleDrawerSelect} />
         </div>
@@ -277,9 +277,9 @@ const HeroSection = () => {
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-white/40">
               What We Build
             </p>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold leading-none text-white">
+            <p className="mt-3 text-3xl md:text-5xl font-bold leading-none text-white">
               Services
-            </h2>
+            </p>
           </div>
           <DrawerCards items={serviceItems} onSelect={handleDrawerSelect} />
         </div>
