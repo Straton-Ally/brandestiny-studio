@@ -43,7 +43,7 @@ const testimonials = [
 
 const Testimonials = () => {
   // Double the testimonials for infinite marquee effect
-  const doubledTestimonials = [...testimonials, ...testimonials, ...testimonials];
+  const doubledTestimonials = [...testimonials, ...testimonials];
 
   return (
     <section className="w-full py-24 md:py-36 overflow-hidden" style={{ background: "var(--black-2)" }}>

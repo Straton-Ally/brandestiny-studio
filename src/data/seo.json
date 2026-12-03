@@ -1,0 +1,194 @@
+{
+  "siteUrl": "https://www.brandestiny.co.uk",
+  "siteName": "Brandestiny",
+  "defaultImage": "https://www.brandestiny.co.uk/brandestiny.png",
+  "routes": {
+    "/": {
+      "path": "/",
+      "canonical": "https://www.brandestiny.co.uk/",
+      "title": "Brandestiny | Brand Identity, Web Design & Digital Studio UK",
+      "description": "UK-based brand identity, web design, mobile app, SaaS, CRM/ERP, DevOps, and SEO studio helping ambitious businesses build high-converting digital products.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "Award Winning Brand & Digital Design Studio",
+      "lead": "Established in 2014, Brandestiny Ltd is an independent digital design and software engineering studio operating across Doncaster, UK and Sherman Oaks, USA. We fuse sharp brand identity with scalable web, mobile, SaaS, CRM/ERP, DevOps, and technical SEO execution.",
+      "sections": [
+        {
+          "heading": "Core Digital Capabilities",
+          "paragraphs": [
+            "Brandestiny partners with startups, scale-ups, and established enterprises to design and ship high-impact digital products without corporate red tape. Every engagement connects brand positioning directly to measurable product usability, search visibility, and conversion performance.",
+            "Our multidisciplinary studio delivers Brand Identity Creation, Website Design and Development, iOS and Android Mobile App UI/UX, SaaS Web Application Engineering, Custom CRM and ERP Business Systems, DevOps Cloud Automation, Technical SEO, and Social Media Management."
+          ],
+          "items": [
+            "Brand Identity Creation: Logo systems, typography, visual guidelines, and launch materials.",
+            "Website Design and Development: Responsive websites, conversion-focused landing pages, and motion-driven frontends.",
+            "Mobile Apps and Web Apps: Intuitive iOS/Android interfaces, SaaS dashboards, and admin platforms.",
+            "CRM, ERP and DevOps: Workflow automation, custom reporting tools, CI/CD pipelines, and cloud infrastructure.",
+            "Technical SEO and Social Media: Search intent architecture, structured metadata, and repeatable campaign systems."
+          ]
+        },
+        {
+          "heading": "Our Story and Delivery Process",
+          "paragraphs": [
+            "Founded in 2014 to give founders the dedicated partner we wished we had for our own ventures, Brandestiny remains independent and focused entirely on client outcomes. We align around your core product objective, explore multiple strategic directions, and iterate rapidly with modern web and cloud stacks.",
+            "Every project follows a transparent three-step workflow: align on your key product goal, explore multiple tailored design and architecture options, and build and iterate rapidly with real user feedback.",
+            "Ready to launch or scale your next digital product? Book a free 30-minute strategy session with our Doncaster, UK or Sherman Oaks, USA teams or explore our portfolio case studies."
+          ]
+        }
+      ]
+    },
+    "/services": {
+      "path": "/services",
+      "canonical": "https://www.brandestiny.co.uk/services",
+      "title": "Digital Design, Web, App & SEO Services | Brandestiny",
+      "description": "Explore Brandestiny services: brand identity, custom websites, mobile apps, SaaS web apps, CRM/ERP software, DevOps automation, technical SEO, and social media.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "Services built for brand, product, and growth.",
+      "lead": "Brandestiny delivers end-to-end creative direction, UI/UX design, full-stack web engineering, cloud automation, and organic search growth tailored to ambitious businesses.",
+      "sections": [
+        {
+          "heading": "Nine Specialized Studio Disciplines",
+          "paragraphs": [
+            "Each engagement is structured around clear business outcomes rather than disconnected deliverables. Whether you are launching a new brand, rebuilding a legacy website for higher conversion and search rankings, or shipping a custom SaaS or ERP platform, our studio provides senior execution from discovery through launch.",
+            "We combine visual craft, clean frontend and backend architecture, automated deployment pipelines, and technical search optimization so every product ships ready to scale."
+          ],
+          "items": [
+            "Brand Identity Creation: Complete visual systems covering logo design, typography, color direction, brand guidelines, and launch kits.",
+            "Website Design & Development: Responsive marketing websites, interactive product showcases, landing pages, and fast frontend builds.",
+            "Mobile Apps: Native-feeling iOS and Android UI/UX design, onboarding journeys, booking flows, and interactive component libraries.",
+            "Web Apps: Dense operational interfaces, customer portals, analytics dashboards, and scalable React and TypeScript applications.",
+            "CRM & ERP Systems: Role-based business platforms for sales pipelines, inventory, reporting, and workflow automation.",
+            "DevOps: CI/CD deployment automation, containerized cloud hosting, security hardening, and monitoring interfaces.",
+            "SEO: Technical SEO audits, crawlability fixes, XML sitemaps, schema and metadata structure, and search-intent content systems.",
+            "SaaS Product Systems: Subscription onboarding, billing UX, account management, and reusable multi-tenant design systems.",
+            "Social Media Management: Consistent campaign art direction, content calendars, branded templates, and digital marketing assets."
+          ]
+        }
+      ]
+    },
+    "/case-studies": {
+      "path": "/case-studies",
+      "canonical": "https://www.brandestiny.co.uk/case-studies",
+      "title": "Case Studies: Web, App, Brand & SaaS Work | Brandestiny",
+      "description": "View Brandestiny case studies across website design, mobile app UI/UX, SaaS platforms, CRM/ERP systems, DevOps cloud infrastructure, and brand identity.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "Case Studies",
+      "lead": "Selected explorations of digital products, enterprise platforms, and brand identities engineered to solve real operational and commercial challenges.",
+      "sections": [
+        {
+          "heading": "Portfolio Highlights Across Industries",
+          "paragraphs": [
+            "Our portfolio spans eight core practice areas across fintech, logistics, hospitality, cybersecurity, ecommerce, and enterprise B2B software. Every case study demonstrates how disciplined visual hierarchy, responsive engineering, and clear user flows translate into stronger customer engagement.",
+            "From bespoke visual identities and motion-led websites to complex operational dashboards and cloud infrastructure storytelling, our projects are engineered for clarity, speed, and measurable business growth across UK and US markets."
+          ],
+          "items": [
+            "Custom CRM and ERP Software Development: Lead pipelines, executive reporting, and role-based workflow automation.",
+            "DevOps Automation and Cloud Infrastructure: CI/CD pipelines, monitoring interfaces, and deployment reliability storytelling.",
+            "Logo Design and Brand Identity Systems: Memorable brand marks and scalable visual systems for digital-first companies.",
+            "Mobile App UI/UX Design and Development: Onboarding, fintech, travel, and logistics experiences for iOS and Android.",
+            "Digital Product Design and Launch Visuals: 3D product storytelling, packaging compositions, and commercial launch campaigns.",
+            "Social Media Management and Campaign Design: Cohesive multi-channel creative systems built for brand recall.",
+            "SaaS and Web App Development: Subscription platforms, admin consoles, and high-density data interfaces.",
+            "Website Design and Development Portfolio: Motion-driven marketing websites built for conversion and search performance."
+          ]
+        }
+      ]
+    },
+    "/blog": {
+      "path": "/blog",
+      "canonical": "https://www.brandestiny.co.uk/blog",
+      "title": "Insights on Branding, UX, Web & SEO Growth | Brandestiny Blog",
+      "description": "Read Brandestiny project stories and practical insights on brand strategy, UX design, web engineering, SaaS architecture, DevOps workflows, and SEO growth.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "Blog & Insights",
+      "lead": "Project stories, technical breakdowns, and strategic lessons from our studio work across brand identity, web engineering, mobile UX, CRM/ERP software, DevOps, and SEO.",
+      "sections": [
+        {
+          "heading": "Featured Studio Perspectives",
+          "paragraphs": [
+            "Building a credible digital presence requires alignment between design craft, technical performance, and search discoverability. Below we share recurring patterns and practical lessons drawn from over a decade of shipping client platforms across brand identity, web design, mobile apps, SaaS engineering, CRM/ERP workflows, and cloud DevOps.",
+            "Each article distills actionable practices that engineering and marketing teams can apply immediately to improve conversion rates, product usability, infrastructure security, and organic search rankings."
+          ],
+          "items": [
+            "Technical SEO for Modern Web Apps: Why canonical URLs, XML sitemaps, clean heading hierarchies, security headers, and server-side crawlability determine organic growth.",
+            "Designing High-Trust Brand Systems: How consistent typography, color contrast, and visual rhythm elevate conversion rates on landing pages and SaaS onboarding.",
+            "Taming Enterprise Complexity in CRM and ERP UX: Turning multi-step operational workflows and heavy reporting tables into calm, scannable daily tools.",
+            "Mobile Onboarding Without Friction: Structuring iOS and Android flows so first-time users reach core product value in seconds.",
+            "Bridging DevOps and Product Velocity: How automated CI/CD pipelines, containerized Nginx deployments, and strict security policies keep releases fast and resilient."
+          ]
+        }
+      ]
+    },
+    "/lets-connect": {
+      "path": "/lets-connect",
+      "canonical": "https://www.brandestiny.co.uk/lets-connect",
+      "title": "Book a Strategy Call & Contact Us | Brandestiny Studio",
+      "description": "Book a free 30-minute strategy call or message Brandestiny in Doncaster, UK and Sherman Oaks, USA to discuss your website, mobile app, brand, or software.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "LET'S TALK ABOUT YOUR IDEA. OR LET'S BUILD IT.",
+      "lead": "Schedule a free 30-minute discovery and strategy session with Brandestiny or reach our Doncaster, UK and Sherman Oaks, USA offices directly at info@brandestiny.co.",
+      "sections": [
+        {
+          "heading": "How Our Discovery Call Works",
+          "paragraphs": [
+            "Every project starts with a focused 30-minute conversation—never a scripted sales pitch. We review your current website, product goals, technical constraints, and timeline so you leave the call with clear next steps and realistic delivery options.",
+            "Whether you need a complete brand identity, a conversion-ready marketing website, a custom mobile or SaaS web application, CRM/ERP automation, DevOps hardening, or technical SEO remediation, our Doncaster, UK and Sherman Oaks, USA teams can scope the right engagement.",
+            "Use our interactive booking calendar to pick a convenient weekday slot with immediate email confirmation, or write directly to our studio team to share your project brief, requirements, and target launch window."
+          ],
+          "items": [
+            "UK Office: Suite 7, 12 Nether Hall Road, Doncaster, England, DN1 2PW | +44 (020) 382-9286",
+            "US Office: 15301 Ventura Blvd, Sherman Oaks, CA 91403, USA | +1 (213) 993-0155",
+            "Direct Email: info@brandestiny.co | Company Number: 16558368",
+            "Session Format: 30-minute remote video consultation with immediate email confirmation."
+          ]
+        }
+      ]
+    },
+    "/privacy-policy": {
+      "path": "/privacy-policy",
+      "canonical": "https://www.brandestiny.co.uk/privacy-policy",
+      "title": "Privacy Policy & UK GDPR Compliance | Brandestiny Ltd",
+      "description": "Read the Brandestiny Ltd Privacy Policy detailing how we collect, use, store, and protect personal data under UK GDPR and the Data Protection Act 2018.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "PRIVACY POLICY",
+      "lead": "Brandestiny Ltd is committed to protecting and respecting your personal data in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.",
+      "sections": [
+        {
+          "heading": "Data Protection Summary",
+          "paragraphs": [
+            "This Privacy Policy explains what personal, project, and technical information Brandestiny Ltd collects when you visit our website, book a consultation, request a quotation, subscribe to communications, or engage our website design, mobile app development, software development, UI/UX, branding, hosting, cloud, or SEO services.",
+            "Personal information may include your full name, company name, email address, telephone number, postal address, billing details, and VAT information. Project information may include brand assets, specifications, and technical documentation. Technical information such as IP address, browser type, device details, and essential cookies is collected only to operate, secure, and improve our website.",
+            "We never sell personal data. Information is processed strictly under lawful bases including performance of a contract, compliance with legal obligations, legitimate business interests, and explicit consent. Trusted hosting, cloud, payment, and analytics providers process data securely under UK data protection safeguards.",
+            "Under UK GDPR and the Data Protection Act 2018, you have the right to access, correct, delete, restrict, or port your personal data, object to processing, withdraw consent, or lodge a complaint with the Information Commissioner's Office (ICO). For privacy enquiries contact privacy@brandestiny.co."
+          ]
+        }
+      ]
+    },
+    "/refund-policy": {
+      "path": "/refund-policy",
+      "canonical": "https://www.brandestiny.co.uk/refund-policy",
+      "title": "Client Refund Policy for Digital Services | Brandestiny Ltd",
+      "description": "Review the Brandestiny Ltd Refund Policy covering eligibility, request timelines, digital services terms, and UK Consumer Rights Act 2015 compliance.",
+      "robots": "index, follow",
+      "ogType": "website",
+      "h1": "REFUND POLICY",
+      "lead": "Brandestiny Ltd values transparency and fairness. This Refund Policy outlines eligibility, formal request procedures, processing timelines, and compliance with UK consumer law.",
+      "sections": [
+        {
+          "heading": "Refund Terms Summary",
+          "paragraphs": [
+            "This policy is provided in accordance with the Consumer Contracts Regulations 2013 and the UK Consumer Rights Act 2015 for digital content and services. Refunds may be considered when an agreed service is not delivered as specified in a written scope of work, when a project is terminated by mutual consent prior to substantial completion, or when unresolved technical defects render a delivered product non-functional.",
+            "Refunds are not issued for client-approved completed work, delays caused by late client feedback or inaccessible materials, change of mind after initiation or delivery, or out-of-scope requests. Because digital design, development, copywriting, and strategy outputs are non-tangible, partial or pro-rata refunds may apply based on completed milestones.",
+            "Formal refund requests must be submitted in writing to accounts@brandestiny.co within 14 calendar days of delivery or termination, quoting your invoice number, project reference, and contact details. Our team reviews every claim within 10 working days and issues written confirmation of the outcome.",
+            "Approved refunds are disbursed via the original payment method within 45 to 50 working days from confirmation, net of non-refundable third-party processor fees. Nothing in this policy affects your statutory rights under UK law. For legal enquiries contact legal@brandestiny.co."
+          ]
+        }
+      ]
+    }
+  }
+}

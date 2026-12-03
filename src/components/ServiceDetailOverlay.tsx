@@ -178,9 +178,9 @@ const ServiceDetailOverlay = ({ service, onClose }: ServiceDetailOverlayProps) =
             <p className="text-white/45 text-xs md:text-sm uppercase tracking-[0.3em] font-bold mb-5">
               {service.eyebrow}
             </p>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight mb-8">
+            <h2 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight mb-8">
               {service.cardTitle}
-            </h1>
+            </h2>
             <p className="max-w-2xl text-white/70 text-lg md:text-2xl leading-relaxed">
               {service.summary}
             </p>

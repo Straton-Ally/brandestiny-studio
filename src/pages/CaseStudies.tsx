@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import footerLogo from "@/assets/brandestiny-footer-logo.png";
 import brandestinyLogo from "@/assets/brandestiny.png";
+import { getRouteSeo, usePageSeo } from "@/lib/seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -202,27 +203,54 @@ const getStudyMedia = (study: CaseStudy) => {
   return media.length ? media.slice(0, 8) : study.videos.slice(0, 8);
 };
 
+const blogInsights = [
+  {
+    eyebrow: "Technical SEO",
+    title: "Technical SEO Foundations for React & Modern Web Apps",
+    summary:
+      "How permanent HTTP-to-HTTPS canonicalization, clean XML sitemaps, strict security headers, unique page metadata, and crawlable H1 hierarchies unlock organic search visibility for modern JavaScript applications.",
+  },
+  {
+    eyebrow: "Brand Systems",
+    title: "Designing High-Trust Brand Identities That Scale Across Digital",
+    summary:
+      "Why cohesive typography, intentional contrast, and modular design systems convert more visitors across landing pages, product demos, and social campaigns.",
+  },
+  {
+    eyebrow: "Enterprise UX",
+    title: "Simplifying Complex CRM and ERP Workflows Without Losing Power",
+    summary:
+      "Practical patterns for turning dense sales pipelines, role-based permissions, and multi-table operational reporting into fast, scannable daily interfaces.",
+  },
+  {
+    eyebrow: "Cloud & DevOps",
+    title: "Shipping Resilient Web Products With Automated CI/CD & Hardening",
+    summary:
+      "Bridging design and production infrastructure through containerized deployments, automated security headers, and predictable release pipelines.",
+  },
+];
+
 const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
   const pageRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLDivElement>(null);
-  const detailRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
   const navigate = useNavigate();
 
   const caseStudies = useMemo(() => buildCaseStudies(), []);
   const isBlog = pageType === "blog";
-  const pageTitle = isBlog ? "Blog" : "Case Studies";
+  const routeKey = isBlog ? "/blog" : "/case-studies";
+  const routeSeo = getRouteSeo(routeKey);
   const pageTitleMarkup = isBlog ? (
-    <>Blog</>
+    <>
+      Blog &amp; <br /> Insights
+    </>
   ) : (
     <>
       Case <br /> Studies
     </>
   );
-  const pageDescription = isBlog
-    ? "Insights from Brandestiny projects across websites, mobile apps, SaaS platforms, brand identity, CRM ERP systems, DevOps, SEO, and social media growth."
-    : "Explore Brandestiny case studies across website design, web app development, mobile app UI UX, CRM ERP software, DevOps automation, brand identity, product design, and social media campaigns.";
   const introCopy = isBlog ? (
     <>
       Project stories and digital <br className="hidden md:block" />
@@ -237,26 +265,14 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
     </>
   );
 
-  useEffect(() => {
-    const title = selectedStudy
+  usePageSeo({
+    route: routeKey,
+    title: selectedStudy
       ? `${selectedStudy.title} | Brandestiny ${isBlog ? "Blog" : "Case Study"}`
-      : `${pageTitle} | Website, App, Brand, CRM, ERP and DevOps Portfolio | Brandestiny`;
-    const description = selectedStudy?.summary || pageDescription;
-
-    document.title = title;
-
-    let metaDescription = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]',
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.name = "description";
-      document.head.appendChild(metaDescription);
-    }
-
-    metaDescription.content = description;
-  }, [isBlog, pageDescription, pageTitle, selectedStudy]);
+      : routeSeo.title,
+    description: selectedStudy?.summary || routeSeo.description,
+    canonical: routeSeo.canonical,
+  });
 
   useEffect(() => {
     const originalOverflow = document.body.style.overflow;
@@ -425,15 +441,15 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
         <CustomCursor />
         <NavPill />
 
-        <main
-          ref={triggerRef}
-          className="overflow-x-hidden pt-20 md:pt-32 pb-5 md:pb-5"
-          aria-hidden={selectedStudy ? "true" : undefined}
-        >
-          <div
-            ref={sectionRef}
-            className="flex flex-col md:flex-row md:items-center h-auto md:h-[80vh] w-full md:w-fit px-6 md:px-20 gap-8 md:gap-12"
+        <main aria-hidden={selectedStudy ? "true" : undefined}>
+          <section
+            ref={triggerRef}
+            className="overflow-x-hidden pt-20 md:pt-32 pb-5 md:pb-5"
           >
+            <div
+              ref={sectionRef}
+              className="flex flex-col md:flex-row md:items-center h-auto md:h-[80vh] w-full md:w-fit px-6 md:px-20 gap-8 md:gap-12"
+            >
             <div className="w-fit md:min-w-[500px] flex flex-col justify-center flex-shrink-0 pt-10 md:pt-0 h-auto md:h-full">
               <div className="flex flex-col gap-6 md:gap-8">
                 <h1
@@ -536,11 +552,53 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
 
             <div className="w-2 md:w-4 flex-shrink-0 h-1" />
           </div>
+          </section>
+
+          <section className="border-t border-white/10 px-6 md:px-12 lg:px-20 py-16 md:py-24">
+            <div className="mx-auto max-w-6xl">
+              <p className="text-xs font-bold uppercase tracking-[0.26em] text-white/40 mb-4">
+                {isBlog ? "Editorial Perspectives" : "Selected Practice Areas"}
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight text-white mb-10">
+                {isBlog
+                  ? "Strategy, design, and engineering notes from client delivery."
+                  : "Eight core disciplines built for measurable commercial outcomes."}
+              </h2>
+              <div className="grid gap-8 md:grid-cols-2">
+                {(isBlog
+                  ? blogInsights
+                  : caseStudies.map((study) => ({
+                      eyebrow: study.category,
+                      title: study.title,
+                      summary: study.summary,
+                    }))
+                ).map((entry) => (
+                  <article
+                    key={entry.title}
+                    className="border-t border-white/10 pt-6"
+                  >
+                    <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fde3c6]">
+                      {entry.eyebrow}
+                    </span>
+                    <h3 className="mt-2 font-display text-xl md:text-2xl font-bold text-white">
+                      {entry.title}
+                    </h3>
+                    <p className="mt-3 text-sm md:text-base leading-relaxed text-white/60">
+                      {entry.summary}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
         </main>
 
         {selectedStudy && (
-          <main
+          <div
             ref={detailRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedStudy.title}
             className="fixed inset-0 z-[45] overflow-y-auto bg-black text-white no-scrollbar"
             data-lenis-prevent
           >
@@ -588,9 +646,9 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
                   <p className="text-white/45 text-xs md:text-sm uppercase tracking-[0.3em] font-bold mb-5">
                     {selectedStudy.category}
                   </p>
-                  <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight mb-8">
+                  <h2 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight mb-8">
                     {selectedStudy.title}
-                  </h1>
+                  </h2>
                   <p className="max-w-2xl text-white/70 text-lg md:text-2xl leading-relaxed">
                     {selectedStudy.summary}
                   </p>
@@ -691,7 +749,7 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
                 </div>
               </section>
             </div>
-          </main>
+          </div>
         )}
 
         <Footer />

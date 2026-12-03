@@ -7,27 +7,13 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ServiceDetailOverlay from "@/components/ServiceDetailOverlay";
 import { services, type ServiceItem } from "@/data/services";
+import { usePageSeo } from "@/lib/seo";
 
 const Services = () => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const location = useLocation();
 
-  useEffect(() => {
-    document.title = "Services | Brandestiny";
-
-    let metaDescription = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]',
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.name = "description";
-      document.head.appendChild(metaDescription);
-    }
-
-    metaDescription.content =
-      "Explore Brandestiny services across brand identity, website design, web app development, mobile apps, CRM ERP systems, DevOps, SEO, SaaS, and social media management.";
-  }, []);
+  usePageSeo({ route: "/services" });
 
   useEffect(() => {
     if (!location.hash) return;
@@ -107,6 +93,18 @@ const Services = () => {
                     <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-white/58">
                       {service.summary}
                     </p>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2 max-w-xl border-t border-white/10 pt-5">
+                      {service.panels.map((panel) => (
+                        <div key={panel.title}>
+                          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#fde3c6]">
+                            {panel.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs md:text-sm leading-relaxed text-white/55">
+                            {panel.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                     <div className="mt-8 flex flex-wrap gap-2">
                       {service.outcomes.map((outcome) => (
                         <span
