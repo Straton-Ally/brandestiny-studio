@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Building2, Mail } from "lucide-react";
-import footerLogo from "@/assets/brandestiny-footer-logo.png";
+import footerLogo from "@/assets/brandestiny-footer-logo.webp";
 import clutchTop1000Badge from "@/assets/badges/2025-1.webp";
 import clutchDevelopersBadge from "@/assets/badges/2025-4.webp";
 import brandBadge from "@/assets/badges/badge.svg";
-import barkTopRankedBadge from "@/assets/badges/eed43d03-5964-4024-956a-e4d48930ca49.png";
+import barkTopRankedBadge from "@/assets/badges/bark-top-ranked.webp";
 import { sendNewsletterSignup } from "@/lib/newsletterEmail";
 import { FlagIcon } from "@/components/FlagIcon";
 

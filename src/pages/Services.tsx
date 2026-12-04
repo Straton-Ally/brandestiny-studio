@@ -6,6 +6,7 @@ import NavPill from "@/components/NavPill";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ServiceDetailOverlay from "@/components/ServiceDetailOverlay";
+import LazyVideo from "@/components/LazyVideo";
 import { services, type ServiceItem } from "@/data/services";
 import { usePageSeo } from "@/lib/seo";
 
@@ -64,13 +65,9 @@ const Services = () => {
                       reversed ? "lg:order-2" : ""
                     }`}
                   >
-                    <video
+                    <LazyVideo
                       src={service.videoSrc}
                       className="absolute inset-0 h-full w-full object-cover opacity-65 transition duration-700 group-hover:scale-105 group-hover:opacity-85"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
                     />
                     <div className="absolute inset-0 bg-black/35 transition-colors duration-500 group-hover:bg-black/20" />
                     <div className="absolute bottom-8 left-8 right-8 flex items-center justify-between">

@@ -5,6 +5,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import LazyVideo from "@/components/LazyVideo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,12 +43,8 @@ const OurStory = () => {
       {/* Background Video/Overlay — Matching the moody hands visual */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/60 z-10" /> {/* Dark overlay */}
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-          src="/0318.mp4" 
+        <LazyVideo
+          src="/0318.mp4"
           className="w-full h-full object-cover opacity-30 grayscale"
         />
         {/* Central glow effect from video */}

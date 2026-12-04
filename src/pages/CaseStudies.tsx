@@ -9,14 +9,15 @@ import CustomCursor from "@/components/CustomCursor";
 import NavPill from "@/components/NavPill";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import footerLogo from "@/assets/brandestiny-footer-logo.png";
-import brandestinyLogo from "@/assets/brandestiny.png";
+import LazyVideo from "@/components/LazyVideo";
+import footerLogo from "@/assets/brandestiny-footer-logo.webp";
+import brandestinyLogo from "@/assets/brandestiny.webp";
 import { getRouteSeo, usePageSeo } from "@/lib/seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const caseStudyAssets = import.meta.glob(
-  "/src/case studies/**/*.{jpg,jpeg,png,mp4}",
+  "/src/case studies/**/*.{jpg,jpeg,png,webp,mp4}",
   {
     eager: true,
     query: "?url",
@@ -484,14 +485,10 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
                     onClick={() => openStudy(study)}
                   >
                     {video ? (
-                      <video
+                      <LazyVideo
                         src={video}
                         poster={poster}
                         className="w-full h-full object-cover opacity-80 transition-all duration-[1.5s] ease-out group-hover:scale-110 group-hover:opacity-100"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
                       />
                     ) : (
                       <img
@@ -688,13 +685,9 @@ const CaseStudies = ({ pageType = "case-studies" }: CaseStudiesProps) => {
 
                       <div className="relative min-h-[360px] md:min-h-[560px] overflow-hidden rounded-[1.25rem] bg-white/5">
                         {isVideo ? (
-                          <video
+                          <LazyVideo
                             src={media}
                             className="case-panel-media absolute inset-0 w-full h-[120%] object-cover"
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
                           />
                         ) : (
                           <img

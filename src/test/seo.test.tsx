@@ -137,12 +137,39 @@ describe("Technical SEO audit compliance", () => {
 
   it("configures HTTPS 301 redirect, strict XML/TXT routes, and security headers in nginx.conf", () => {
     const nginx = fs.readFileSync(path.join(rootDir, "nginx.conf"), "utf8");
-    expect(nginx).toContain("return 301 https://www.brandestiny.co.uk$request_uri;");
+    expect(nginx).toContain("return 301 https://www.brandestiny.co.uk$canonical_uri;");
     expect(nginx).toContain("location = /sitemap.xml");
     expect(nginx).toContain("default_type application/xml;");
     expect(nginx).toContain("Strict-Transport-Security");
     expect(nginx).toContain("Content-Security-Policy");
     expect(nginx).toContain("X-Frame-Options");
     expect(nginx).toContain("Referrer-Policy");
+  });
+
+  it("301-redirects alias domains (.co, apex .co.uk) and non-canonical paths to www.brandestiny.co.uk", () => {
+    const nginx = fs.readFileSync(path.join(rootDir, "nginx.conf"), "utf8");
+    expect(nginx).toContain(String.raw`~*^brandestiny\.co\.uk$     1;`);
+    expect(nginx).toContain(String.raw`~*^(www\.)?brandestiny\.co$ 1;`);
+    expect(nginx).toContain("return 301 https://www.brandestiny.co.uk$canonical_uri;");
+  });
+
+  it("serves only known routes and returns a real 404 for everything else", () => {
+    const nginx = fs.readFileSync(path.join(rootDir, "nginx.conf"), "utf8");
+    expect(nginx).toContain("error_page 404 /404.html;");
+    expect(nginx).not.toContain("$uri/index.html /index.html");
+
+    const routeMatch = nginx.match(/location ~ \^\/\(([^)]+)\)\$/);
+    expect(routeMatch).not.toBeNull();
+    const nginxRoutes = new Set(routeMatch![1].split("|").map((r) => `/${r}`));
+    const seoRoutes = Object.values(seoConfig.routes)
+      .map((r) => r.path)
+      .filter((p) => p !== "/");
+    expect(nginxRoutes).toEqual(new Set(seoRoutes));
+  });
+
+  it("prerenders a noindex 404 page", () => {
+    const script = fs.readFileSync(path.join(rootDir, "scripts/prerender-seo.mjs"), "utf8");
+    expect(script).toContain('"404.html"');
+    expect(script).toContain('robots: "noindex, nofollow"');
   });
 });

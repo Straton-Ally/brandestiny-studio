@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import brandestinyLogo from "@/assets/brandestiny-footer-logo.png";
+import brandestinyLogo from "@/assets/brandestiny-footer-logo.webp";
 
 const Preloader = () => {
   const [visible, setVisible] = useState(true);

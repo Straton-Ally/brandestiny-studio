@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { ChevronLeft, ChevronRight, Clock, Globe, Video } from "lucide-react";
-import brandestinyLogo from "@/assets/brandestiny-footer-logo.png";
+import brandestinyLogo from "@/assets/brandestiny-footer-logo.webp";
 import { sendBookingEmails } from "@/lib/bookingEmail";
 
 type BookingForm = {
