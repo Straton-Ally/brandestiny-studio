@@ -124,6 +124,24 @@ const main = () => {
     fs.writeFileSync(outPath, html, "utf8");
     console.log(`[prerender-seo] wrote ${path.relative(rootDir, outPath)}`);
   }
+
+  // 404 page served by nginx (error_page 404) with a real 404 status: noindex, no canonical.
+  const notFound = {
+    title: "Page Not Found (404) | Brandestiny",
+    description:
+      "The requested page could not be found on Brandestiny.co.uk. Return to the homepage or explore our digital design and development services.",
+    robots: "noindex, nofollow",
+    canonical: "",
+    h1: "404 — Page Not Found",
+    lead: "The page you are looking for does not exist or has moved.",
+    sections: [],
+  };
+  const notFoundHtml = injectMeta(template, notFound)
+    .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, "")
+    .replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, "");
+  const notFoundPath = path.join(distDir, "404.html");
+  fs.writeFileSync(notFoundPath, notFoundHtml, "utf8");
+  console.log(`[prerender-seo] wrote ${path.relative(rootDir, notFoundPath)}`);
 };
 
 main();

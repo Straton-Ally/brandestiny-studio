@@ -4,9 +4,10 @@ import { useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import footerLogo from "@/assets/brandestiny-footer-logo.png";
-import brandestinyLogo from "@/assets/brandestiny.png";
+import footerLogo from "@/assets/brandestiny-footer-logo.webp";
+import brandestinyLogo from "@/assets/brandestiny.webp";
 import { type ServiceItem } from "@/data/services";
+import LazyVideo from "@/components/LazyVideo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -222,13 +223,9 @@ const ServiceDetailOverlay = ({ service, onClose }: ServiceDetailOverlayProps) =
                   </div>
 
                   <div className="relative min-h-[360px] md:min-h-[560px] overflow-hidden rounded-[1.25rem] bg-white/5">
-                    <video
+                    <LazyVideo
                       src={panel.videoSrc}
                       className="service-panel-media absolute inset-0 w-full h-[120%] object-cover"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
                     />
                     <div className="absolute inset-0 bg-black/10" />
                   </div>

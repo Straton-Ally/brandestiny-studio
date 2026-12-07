@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
-import brandestinyLogo from "@/assets/brandestiny-footer-logo.png";
+import brandestinyLogo from "@/assets/brandestiny-footer-logo.webp";
 
 const navItems = [
   { label: "HOME", number: "01", href: "/" },
@@ -333,6 +333,10 @@ const NavPill = () => {
                 <img
                   src={brandestinyLogo}
                   alt="Brandestiny"
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="h-16 w-16 object-contain opacity-90"
                 />
                 <p

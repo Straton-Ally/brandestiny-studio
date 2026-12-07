@@ -4,11 +4,12 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-router-dom";
+import LazyVideo from "@/components/LazyVideo";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const caseStudyAssets = import.meta.glob(
-  "/src/case studies/**/*.{jpg,jpeg,png,mp4}",
+  "/src/case studies/**/*.{jpg,jpeg,png,webp,mp4}",
   {
     eager: true,
     query: "?url",
@@ -136,14 +137,10 @@ const FeaturedProjects = () => {
               {/* Project Media Container */}
               <div className="relative aspect-square bg-[#0c0c0c] overflow-hidden mb-6 rounded-sm">
                 {project.video ? (
-                  <video
+                  <LazyVideo
                     src={project.video}
                     poster={project.image}
                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.05] transition-all duration-1000 ease-out"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
                   />
                 ) : (
                   <img
@@ -151,9 +148,10 @@ const FeaturedProjects = () => {
                     alt={project.name}
                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.05] transition-all duration-1000 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
                 )}
-                <Link to="/case-studies" className="absolute inset-0 z-10" />
+                <Link to="/case-studies" className="absolute inset-0 z-10" aria-label={`View ${project.name} case study`} />
               </div>
 
               {/* Tags / Categories List */}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LazyVideo from "@/components/LazyVideo";
 import ServiceDetailOverlay from "@/components/ServiceDetailOverlay";
 import { services, type ServiceItem } from "@/data/services";
 
@@ -16,13 +17,9 @@ const ServiceCard = ({ service, showDivider = true, onOpen }: ServiceCardProps) 
       onClick={() => onOpen(service)}
       className="relative group scroll-mt-24 w-full appearance-none bg-transparent p-8 md:p-12 aspect-square md:aspect-auto md:h-[400px] border-x-0 border-t-0 border-b border-white/10 overflow-hidden flex flex-col justify-between text-left"
     >
-      <video
+      <LazyVideo
         src={service.videoSrc}
         className="absolute inset-0 w-full h-full object-cover opacity-60 transition duration-500 group-hover:opacity-80 group-hover:scale-105"
-        autoPlay
-        muted
-        loop
-        playsInline
       />
 
       <div className="absolute inset-0 bg-black/40 transition-colors duration-500 group-hover:bg-black/25" />

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Link } from "react-router-dom";
+import LazyVideo from "@/components/LazyVideo";
 import brandIdentityVideo from "@/assets/Brand Identity Creation Section.mp4";
 import devopsVideo from "@/assets/Devops Section.mp4";
 import erpVideo from "@/assets/ERP Section.mp4";
@@ -62,15 +63,12 @@ const workItems = Object.entries(caseStudyVideos)
   }, [])
   .slice(0, 8);
 
-const DrawerCardContent = ({ item }: { item: DrawerItem }) => (
+const DrawerCardContent = ({ item, active }: { item: DrawerItem; active: boolean }) => (
   <>
-    <video
+    <LazyVideo
       src={item.video}
+      enabled={active}
       className="absolute inset-0 h-full w-full object-cover opacity-65 transition duration-700 group-hover:scale-105 group-hover:opacity-90"
-      autoPlay
-      muted
-      loop
-      playsInline
     />
     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
     <div className="absolute bottom-4 left-4 right-4">
@@ -86,9 +84,11 @@ const DrawerCardContent = ({ item }: { item: DrawerItem }) => (
 
 const DrawerCards = ({
   items,
+  active,
   onSelect,
 }: {
   items: DrawerItem[];
+  active: boolean;
   onSelect: (item: DrawerItem) => void;
 }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
@@ -103,7 +103,7 @@ const DrawerCards = ({
           }}
           className="group relative block aspect-[5/4] overflow-hidden rounded-md border border-white/10 bg-white/[0.04] interactive"
         >
-          <DrawerCardContent item={item} />
+          <DrawerCardContent item={item} active={active} />
         </a>
       ) : (
         <Link
@@ -112,7 +112,7 @@ const DrawerCards = ({
           onClick={() => onSelect(item)}
           className="group relative block aspect-[5/4] overflow-hidden rounded-md border border-white/10 bg-white/[0.04] interactive"
         >
-          <DrawerCardContent item={item} />
+          <DrawerCardContent item={item} active={active} />
         </Link>
       )
     ))}
@@ -225,6 +225,8 @@ const HeroSection = () => {
           muted
           loop
           playsInline
+          preload="auto"
+          poster="/brandestiny-hero-poster.webp"
           className="w-full h-full object-cover opacity-60"
           style={{
             filter: "drop-shadow(0 20px 60px rgba(0,0,0,0.5))",
@@ -256,7 +258,7 @@ const HeroSection = () => {
               Case Studies
             </p>
           </div>
-          <DrawerCards items={workItems} onSelect={handleDrawerSelect} />
+          <DrawerCards items={workItems} active={activeDrawer === "work"} onSelect={handleDrawerSelect} />
         </div>
       </aside>
 
@@ -281,7 +283,7 @@ const HeroSection = () => {
               Services
             </p>
           </div>
-          <DrawerCards items={serviceItems} onSelect={handleDrawerSelect} />
+          <DrawerCards items={serviceItems} active={activeDrawer === "services"} onSelect={handleDrawerSelect} />
         </div>
       </aside>
 
