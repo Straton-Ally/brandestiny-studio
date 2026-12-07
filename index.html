@@ -39,6 +39,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#020202" />
+    <!-- Preloader logo is the first contentful image (mobile LCP): fetch it from the initial document at high priority -->
+    <link rel="preload" as="image" href="/src/assets/brandestiny-footer-logo.webp" type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://www.googletagmanager.com" />

@@ -64,6 +64,11 @@ const Preloader = () => {
           ref={logoRef}
           src={brandestinyLogo}
           alt="Brandestiny"
+          width={128}
+          height={128}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           className="h-24 w-24 md:h-32 md:w-32 object-contain"
         />
         <p

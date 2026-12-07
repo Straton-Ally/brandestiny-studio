@@ -391,7 +391,7 @@ const PrivacyPolicy = () => {
                   </p>
                   <p>
                     Website:{" "}
-                    <a className="text-[#fde3c6] transition-colors hover:text-white" href="https://brandestiny.co">
+                    <a className="text-[#fde3c6] transition-colors hover:text-white" href="https://www.brandestiny.co.uk/">
                       https://brandestiny.co
                     </a>
                   </p>

@@ -70,4 +70,13 @@ describe("Media payload guards (SEO report Dec 2026)", () => {
     expect(html).toContain(`media="print" onload="this.media='all'"`);
     expect(html).not.toContain('rel="icon" type="image/png" href="/brandestiny-footer-logo.png"');
   });
+
+  it("fetches the preloader logo (first above-the-fold image / mobile LCP candidate) early and never lazily", () => {
+    const html = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
+    expect(html).toMatch(/<link rel="preload" as="image" href="\/src\/assets\/brandestiny-footer-logo\.webp"[^>]*fetchpriority="high"/);
+    const preloader = fs.readFileSync(path.join(rootDir, "src/components/Preloader.tsx"), "utf8");
+    expect(preloader).toContain('fetchPriority="high"');
+    expect(preloader).not.toContain('loading="lazy"');
+  });
 });
+

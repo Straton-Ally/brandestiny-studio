@@ -172,4 +172,19 @@ describe("Technical SEO audit compliance", () => {
     expect(script).toContain('"404.html"');
     expect(script).toContain('robots: "noindex, nofollow"');
   });
+
+  it("never links internally to the secondary brandestiny.co website domain", () => {
+    const offenders: string[] = [];
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
+      );
+    for (const file of [...walk(path.join(rootDir, "src")), ...walk(path.join(rootDir, "public")), path.join(rootDir, "index.html")]) {
+      if (!/\.(tsx?|json|html|txt|xml)$/.test(file)) continue;
+      const text = fs.readFileSync(file, "utf8");
+      if (/(href|src|content|<loc>)=?["']?https?:\/\/(www\.)?brandestiny\.co(?!\.uk)(?=[/"'\s<]|$)/.test(text)) offenders.push(path.relative(rootDir, file));
+    }
+    expect(offenders).toEqual([]);
+  });
 });
+
