@@ -2,6 +2,7 @@ import CustomCursor from "@/components/CustomCursor";
 import NavPill from "@/components/NavPill";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { CalendarWidget } from "@/components/CalendarWidget";
 import { FlagIcon } from "@/components/FlagIcon";
 import { usePageSeo } from "@/lib/seo";
@@ -47,6 +48,12 @@ const LetsConnect = () => {
           
           <p className="text-white/60 text-sm md:text-base font-display font-medium">
             Message me, or book a call: <a href="mailto:info@brandestiny.co" className="text-[#fde3c6] hover:brightness-110 transition-colors">info@brandestiny.co</a>.
+          </p>
+          <p className="mt-3 text-white/45 text-sm font-display">
+            Already working with us?{" "}
+            <Link to="/brief" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+              Start your project brief
+            </Link>
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

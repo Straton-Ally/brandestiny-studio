@@ -1,0 +1,40 @@
+import {
+  BookOpen,
+  Briefcase,
+  CodeXml,
+  FileText,
+  Globe,
+  LayoutTemplate,
+  Megaphone,
+  MessagesSquare,
+  Newspaper,
+  Palette,
+  PenTool,
+  Search,
+  ShoppingBag,
+  Smartphone,
+  Sparkles,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
+
+export const FLOW_ICONS: Record<string, LucideIcon> = {
+  globe: Globe,
+  smartphone: Smartphone,
+  "pen-tool": PenTool,
+  newspaper: Newspaper,
+  "book-open": BookOpen,
+  "file-text": FileText,
+  briefcase: Briefcase,
+  search: Search,
+  megaphone: Megaphone,
+  "messages-square": MessagesSquare,
+  palette: Palette,
+  layout: LayoutTemplate,
+  sparkles: Sparkles,
+  "shopping-bag": ShoppingBag,
+  video: Video,
+  code: CodeXml,
+};
+
+export const flowIcon = (name: string): LucideIcon => FLOW_ICONS[name] ?? Sparkles;

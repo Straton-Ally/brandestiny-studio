@@ -11,6 +11,15 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    // Client briefs API (server/index.mjs). Run it with `npm run dev:api`.
+    proxy: {
+      "/api": "http://127.0.0.1:8787",
+    },
+  },
+  preview: {
+    proxy: {
+      "/api": "http://127.0.0.1:8787",
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {

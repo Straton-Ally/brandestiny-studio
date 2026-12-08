@@ -142,6 +142,23 @@ const main = () => {
   const notFoundPath = path.join(distDir, "404.html");
   fs.writeFileSync(notFoundPath, notFoundHtml, "utf8");
   console.log(`[prerender-seo] wrote ${path.relative(rootDir, notFoundPath)}`);
+
+  // SPA shell for app-only routes (/brief, /admin): noindex, no canonical, empty root.
+  const appShell = injectMeta(template, {
+    title: "Project Brief | Brandestiny",
+    description: "Tell Brandestiny about your project.",
+    robots: "noindex, nofollow",
+    canonical: "",
+    h1: "",
+    lead: "",
+    sections: [],
+  })
+    .replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root"></div>')
+    .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, "")
+    .replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, "");
+  const appShellPath = path.join(distDir, "app.html");
+  fs.writeFileSync(appShellPath, appShell, "utf8");
+  console.log(`[prerender-seo] wrote ${path.relative(rootDir, appShellPath)}`);
 };
 
 main();

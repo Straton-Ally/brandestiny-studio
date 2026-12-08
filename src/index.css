@@ -91,6 +91,24 @@
     cursor: none !important;
   }
 
+  /* Admin panel: restore the normal OS cursor (class is set on <html> so portals get it too). */
+  html.native-cursor,
+  html.native-cursor * {
+    cursor: auto !important;
+  }
+
+  html.native-cursor :is(a, button, select, summary, label[for], [role="button"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], tr[tabindex]) {
+    cursor: pointer !important;
+  }
+
+  html.native-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea) {
+    cursor: text !important;
+  }
+
+  html.native-cursor :is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed !important;
+  }
+
   html.lenis, html.lenis body {
     height: auto;
   }

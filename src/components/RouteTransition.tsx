@@ -21,6 +21,9 @@ const RouteTransition = () => {
       return;
     }
 
+    // The admin panel is a tool: navigate instantly, no brand transition.
+    if (location.pathname.startsWith("/admin")) return;
+
     setVisible(true);
   }, [location.pathname]);
 
