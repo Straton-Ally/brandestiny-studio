@@ -10,7 +10,8 @@ fi
 
 (
   while true; do
-    node /app/server/index.mjs || true
+    # nginx proxies /api to 127.0.0.1:8787, so pin the port here; the host may set PORT for its own use.
+    BRIEFS_API_PORT=8787 node /app/server/index.mjs || true
     echo "[start] briefs API exited; restarting in 2s" >&2
     sleep 2
   done

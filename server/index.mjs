@@ -2,7 +2,7 @@
 // Zero-dependency Node server (node:http + node:sqlite). nginx proxies /api/* here.
 //
 // Env:
-//   PORT            (default 8787)
+//   BRIEFS_API_PORT (default 8787) — deliberately not PORT: hosts like Coolify set PORT for the web server
 //   DATA_DIR        (default ./.data) — SQLite lives here; mount a persistent volume in production
 //   ADMIN_PASSWORD  required to sign in to /admin
 //   SESSION_SECRET  optional; generated and stored in the database when unset
@@ -14,7 +14,7 @@ import path from "node:path";
 import { openDatabase, getSeedFlow, getSetting, randomToken } from "./db.mjs";
 import { normalizeFlow, normalizeSubmission, visibleFieldIds, CATEGORIES, ICONS } from "./schema.mjs";
 
-const PORT = Number(process.env.PORT) || 8787;
+const PORT = Number(process.env.BRIEFS_API_PORT) || 8787;
 const DATA_DIR = path.resolve(process.env.DATA_DIR || ".data");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const SESSION_COOKIE = "bd_admin";

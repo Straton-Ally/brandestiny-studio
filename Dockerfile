@@ -49,7 +49,6 @@ RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod +x /usr/local/bin/start.sh
 # Submissions and form definitions live in SQLite here: mount a persistent volume.
 # Runtime env: ADMIN_PASSWORD (required for /admin), SESSION_SECRET (optional).
 ENV NODE_ENV=production \
-  PORT=8787 \
   DATA_DIR=/data
 VOLUME /data
 
