@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "start:api": "node server/index.mjs",
-    "test": "vitest run",
+    "test": "vitest run && node --test \"server/*.test.mjs\"",
+    "test:server": "node --test \"server/*.test.mjs\"",
     "test:watch": "vitest"
   },
   "dependencies": {

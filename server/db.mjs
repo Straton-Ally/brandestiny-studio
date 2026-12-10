@@ -57,8 +57,28 @@ export const openDatabase = (dataDir) => {
     CREATE INDEX IF NOT EXISTS submissions_status ON submissions (status);
   `);
 
+  migrateSubmissions(db);
   seedFlows(db);
   return db;
+};
+
+// Columns added after the first release. Each is added only when missing, so this is safe on every boot.
+const SUBMISSION_COLUMNS = [
+  ["sync_status", "TEXT NOT NULL DEFAULT ''"], // '' never queued, 'pending', 'sent', 'failed' (Flow app delivery)
+  ["sync_attempts", "INTEGER NOT NULL DEFAULT 0"],
+  ["sync_next_at", "TEXT"],
+  ["sync_error", "TEXT NOT NULL DEFAULT ''"],
+  ["sync_doc_url", "TEXT NOT NULL DEFAULT ''"],
+  ["sync_task_url", "TEXT NOT NULL DEFAULT ''"],
+  ["synced_at", "TEXT"],
+];
+
+const migrateSubmissions = (db) => {
+  const existing = new Set(db.prepare("PRAGMA table_info(submissions)").all().map((column) => column.name));
+  for (const [name, definition] of SUBMISSION_COLUMNS) {
+    if (!existing.has(name)) db.exec(`ALTER TABLE submissions ADD COLUMN ${name} ${definition}`);
+  }
+  db.exec("CREATE INDEX IF NOT EXISTS submissions_sync ON submissions (sync_status, sync_next_at)");
 };
 
 const seedFlows = (db) => {

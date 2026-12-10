@@ -7,12 +7,16 @@
 //   ADMIN_PASSWORD  required to sign in to /admin
 //   SESSION_SECRET  optional; generated and stored in the database when unset
 //   COOKIE_SECURE   "1" forces the Secure cookie flag (otherwise inferred from X-Forwarded-Proto)
+//   FLOW_INTAKE_URL     optional; full Flow app intake URL. With FLOW_INTAKE_SECRET, briefs are sent to the Flow app
+//   FLOW_INTAKE_SECRET  optional; shared HMAC secret (same value as BRANDESTINY_INTAKE_SECRET in the Flow app)
+//   PUBLIC_SITE_URL     optional; e.g. https://brandestiny.co, used for the admin link sent to the Flow app
 
 import http from "node:http";
 import crypto from "node:crypto";
 import path from "node:path";
 import { openDatabase, getSeedFlow, getSetting, randomToken } from "./db.mjs";
-import { normalizeFlow, normalizeSubmission, visibleFieldIds, CATEGORIES, ICONS } from "./schema.mjs";
+import { formatValue, normalizeFlow, normalizeSubmission, visibleFieldIds, CATEGORIES, ICONS } from "./schema.mjs";
+import { isFlowAppSyncEnabled, kick as kickFlowAppSync, startFlowAppSync } from "./flowAppSync.mjs";
 
 const PORT = Number(process.env.BRIEFS_API_PORT) || 8787;
 const DATA_DIR = path.resolve(process.env.DATA_DIR || ".data");
@@ -24,6 +28,7 @@ const STATUSES = ["new", "in_review", "in_progress", "done", "archived"];
 
 const db = openDatabase(DATA_DIR);
 const sessionSecret = process.env.SESSION_SECRET || getSetting(db, "session_secret", () => randomToken(48));
+startFlowAppSync(db);
 
 if (!ADMIN_PASSWORD) {
   console.warn("[briefs-api] ADMIN_PASSWORD is not set: the admin panel is locked until it is configured.");
@@ -206,21 +211,15 @@ const createReference = (flowId) => {
   }
 };
 
-const formatValue = (field, answers) => {
-  const value = answers[field.id];
-  const other = answers[`${field.id}__other`];
-  const withOther = (item) => (item === "Other" && other ? `Other: ${other}` : item);
-  if (value === undefined || value === null || value === "") return "";
-  if (field.type === "list" && Array.isArray(value)) {
-    return value
-      .map((row) => (Array.isArray(row) ? row.filter((cell) => cell).join(" — ") : String(row)))
-      .filter(Boolean)
-      .join("; ");
-  }
-  if (Array.isArray(value)) return value.map(withOther).join(", ");
-  if (typeof value === "boolean") return value ? "Yes" : "No";
-  return withOther(String(value));
-};
+const syncToJson = (row) => ({
+  status: row.sync_status,
+  attempts: row.sync_attempts,
+  error: row.sync_error,
+  docUrl: row.sync_doc_url,
+  taskUrl: row.sync_task_url,
+  syncedAt: row.synced_at,
+  nextAt: row.sync_next_at,
+});
 
 const submissionToJson = (row, { full }) => {
   const base = {
@@ -237,6 +236,7 @@ const submissionToJson = (row, { full }) => {
     },
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    sync: syncToJson(row),
   };
   if (!full) return base;
   return {
@@ -311,8 +311,8 @@ route("POST", "/api/submissions", async ({ req }) => {
 
   db.prepare(
     `INSERT INTO submissions (id, reference, flow_id, flow_title, flow_snapshot, client_name, client_email,
-       client_company, client_phone, answers, notes, duration_seconds, user_agent, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       client_company, client_phone, answers, notes, duration_seconds, user_agent, created_at, updated_at, sync_status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     id,
     reference,
@@ -329,7 +329,11 @@ route("POST", "/api/submissions", async ({ req }) => {
     String(req.headers["user-agent"] || "").slice(0, 300),
     now,
     now,
+    isFlowAppSyncEnabled() ? "pending" : "",
   );
+
+  // Delivery to the Flow app happens in the background; the visitor never waits for it.
+  kickFlowAppSync();
 
   return { ok: true, id, reference };
 });
@@ -375,6 +379,7 @@ route(
       lastWeek: count("SELECT COUNT(*) AS n FROM submissions WHERE created_at >= ?", since),
       liveForms: count("SELECT COUNT(*) AS n FROM flows WHERE published = 1"),
       totalForms: count("SELECT COUNT(*) AS n FROM flows"),
+      syncFailed: count("SELECT COUNT(*) AS n FROM submissions WHERE sync_status = 'failed'"),
       byFlow,
       recent,
     };
@@ -520,6 +525,25 @@ route(
     );
     const updated = db.prepare("SELECT * FROM submissions WHERE id = ?").get(params.id);
     return { submission: submissionToJson(updated, { full: true }) };
+  },
+  { admin: true },
+);
+
+route(
+  "POST",
+  "/api/admin/submissions/:id/sync",
+  ({ params }) => {
+    if (!isFlowAppSyncEnabled()) {
+      throw new HttpError(503, "Sending to Flow is not configured. Set FLOW_INTAKE_URL and FLOW_INTAKE_SECRET on the server.");
+    }
+    const result = db
+      .prepare(
+        "UPDATE submissions SET sync_status = 'pending', sync_attempts = 0, sync_next_at = NULL, sync_error = '' WHERE id = ?",
+      )
+      .run(params.id);
+    if (!result.changes) throw new HttpError(404, "Submission not found");
+    kickFlowAppSync();
+    return { sync: syncToJson(db.prepare("SELECT * FROM submissions WHERE id = ?").get(params.id)) };
   },
   { admin: true },
 );

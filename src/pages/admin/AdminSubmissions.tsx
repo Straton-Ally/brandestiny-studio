@@ -12,6 +12,7 @@ import {
   STATUS_META,
   STATUS_ORDER,
   StatusBadge,
+  SyncDot,
   fieldClass,
   formatDate,
   ghostButton,
@@ -133,7 +134,8 @@ const AdminSubmissions = () => {
                   <th className="px-4 py-3 font-medium">Form</th>
                   <th className="px-4 py-3 font-medium">Reference</th>
                   <th className="px-4 py-3 font-medium">Received</th>
-                  <th className="px-6 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-6 py-3 font-medium">Flow</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
@@ -155,15 +157,18 @@ const AdminSubmissions = () => {
                     <td className="px-4 py-4 text-white/70">{item.flowTitle}</td>
                     <td className="px-4 py-4 font-mono text-xs text-white/50">{item.reference}</td>
                     <td className="px-4 py-4 text-white/55">{formatDate(item.createdAt)}</td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4">
                       <StatusBadge status={item.status as SubmissionStatus} />
+                    </td>
+                    <td className="px-6 py-4">
+                      <SyncDot sync={item.sync} />
                     </td>
                   </tr>
                 ))}
                 {list.isLoading &&
                   Array.from({ length: 4 }).map((_, i) => (
                     <tr key={i}>
-                      <td colSpan={5} className="px-6 py-5">
+                      <td colSpan={6} className="px-6 py-5">
                         <div className="h-4 w-1/2 animate-pulse rounded bg-white/5" />
                       </td>
                     </tr>
