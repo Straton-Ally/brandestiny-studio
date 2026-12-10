@@ -14,9 +14,9 @@ Set these on the server at runtime. Never use `VITE_` names or Docker build args
 
 | Variable | Example | Purpose |
 |---|---|---|
-| `FLOW_INTAKE_URL` | `https://flow.straton-ally.com/api/integrations/brandestiny/brief` | Full Flow intake endpoint |
+| `FLOW_INTAKE_URL` | `https://flow.stratonally.com/api/integrations/brandestiny/brief` | Full Flow intake endpoint |
 | `FLOW_INTAKE_SECRET` | output of `openssl rand -hex 32` | Shared HMAC secret. Use the same value as `BRANDESTINY_INTAKE_SECRET` in the Flow app |
-| `PUBLIC_SITE_URL` | `https://brandestiny.co` | Used to send Flow a link back to the brief in `/admin` |
+| `PUBLIC_SITE_URL` | `https://www.brandestiny.co.uk` | Used to send Flow a link back to the brief in `/admin` |
 
 Sending is off until both `FLOW_INTAKE_URL` and `FLOW_INTAKE_SECRET` are set. Briefs received while it is off show **Not sent**.
 
