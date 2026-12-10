@@ -8,6 +8,7 @@ import type {
   SubmissionDetail,
   SubmissionStatus,
   SubmissionSummary,
+  SubmissionSync,
 } from "./types";
 
 export class ApiError extends Error {
@@ -82,6 +83,7 @@ export const adminApi = {
       lastWeek: number;
       liveForms: number;
       totalForms: number;
+      syncFailed: number;
       byFlow: { flowId: string; flowTitle: string; count: number }[];
       recent: SubmissionSummary[];
     }>("GET", "/api/admin/stats"),
@@ -106,6 +108,8 @@ export const adminApi = {
   updateSubmission: (id: string, patch: { status?: SubmissionStatus; internalNotes?: string }) =>
     request<{ submission: SubmissionDetail }>("PATCH", `/api/admin/submissions/${id}`, patch),
   deleteSubmission: (id: string) => request<{ ok: true }>("DELETE", `/api/admin/submissions/${id}`),
+  /** Queues the brief for (re)delivery to the Flow app. Works for old briefs that were never sent too. */
+  resendToFlowApp: (id: string) => request<{ sync: SubmissionSync }>("POST", `/api/admin/submissions/${id}/sync`),
 
   flows: () => request<{ flows: AdminFlowSummary[]; meta: FlowMeta }>("GET", "/api/admin/flows"),
   flow: (id: string) =>

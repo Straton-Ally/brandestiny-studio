@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
-import type { SubmissionStatus } from "@/lib/briefs/types";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import type { SubmissionStatus, SubmissionSync, SubmissionSyncStatus } from "@/lib/briefs/types";
 
 export const STATUS_META: Record<SubmissionStatus, { label: string; dot: string }> = {
   new: { label: "New", dot: "bg-[#fde3c6]" },
@@ -23,6 +24,29 @@ export const StatusBadge = ({ status, className }: { status: SubmissionStatus; c
       <span className={cn("h-1.5 w-1.5 rounded-full", meta.dot)} />
       {meta.label}
     </span>
+  );
+};
+
+/** Delivery state of a brief to the Flow app (the internal app). */
+export const SYNC_META: Record<SubmissionSyncStatus, { label: string; dot: string; text: string }> = {
+  "": { label: "Not sent", dot: "bg-white/25", text: "text-white/55" },
+  pending: { label: "Sending to Flow…", dot: "bg-amber-400", text: "text-amber-300" },
+  sent: { label: "Synced to Flow", dot: "bg-emerald-400", text: "text-emerald-300" },
+  failed: { label: "Not delivered", dot: "bg-red-400", text: "text-red-300" },
+};
+
+export const SyncDot = ({ sync }: { sync: SubmissionSync }) => {
+  const meta = SYNC_META[sync.status] ?? SYNC_META[""];
+  const detail = sync.status === "failed" && sync.error ? `${meta.label}: ${sync.error}` : meta.label;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="inline-flex h-5 w-5 items-center justify-center" aria-label={detail}>
+          <span className={cn("h-2 w-2 rounded-full", meta.dot, sync.status === "pending" && "animate-pulse")} />
+        </span>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-xs">{detail}</TooltipContent>
+    </Tooltip>
   );
 };
 

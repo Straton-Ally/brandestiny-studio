@@ -213,6 +213,34 @@ export const visibleFieldIds = (flow, answers) => {
 };
 
 // ---------------------------------------------------------------------------
+// Display formatting (used by the CSV export and the Flow app sync)
+// ---------------------------------------------------------------------------
+
+/**
+ * Turns one answer into a display string. Handles `__other`, lists and booleans.
+ * With `colorHex`, colour picks whose option has a colour read as `Label (#hex)`.
+ */
+export const formatValue = (field, answers, { colorHex = false } = {}) => {
+  const value = answers[field.id];
+  const other = answers[`${field.id}__other`];
+  const withOther = (item) => (item === "Other" && other ? `Other: ${other}` : item);
+  const withColor = (item) => {
+    const color = colorHex && field.type === "colors" ? field.options?.find((o) => o.label === item)?.color : undefined;
+    return color ? `${item} (${color})` : withOther(item);
+  };
+  if (value === undefined || value === null || value === "") return "";
+  if (field.type === "list" && Array.isArray(value)) {
+    return value
+      .map((row) => (Array.isArray(row) ? row.filter((cell) => cell).join(" — ") : String(row)))
+      .filter(Boolean)
+      .join("; ");
+  }
+  if (Array.isArray(value)) return value.map(withColor).join(", ");
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return withColor(String(value));
+};
+
+// ---------------------------------------------------------------------------
 // Submissions
 // ---------------------------------------------------------------------------
 

@@ -86,6 +86,19 @@ export interface BriefContact {
 
 export type SubmissionStatus = "new" | "in_review" | "in_progress" | "done" | "archived";
 
+/** Delivery to the Flow app (the internal app). "" = never queued. */
+export type SubmissionSyncStatus = "" | "pending" | "sent" | "failed";
+
+export interface SubmissionSync {
+  status: SubmissionSyncStatus;
+  attempts: number;
+  error: string;
+  docUrl: string;
+  taskUrl: string;
+  syncedAt: string | null;
+  nextAt: string | null;
+}
+
 export interface SubmissionSummary {
   id: string;
   reference: string;
@@ -95,6 +108,7 @@ export interface SubmissionSummary {
   client: BriefContact;
   createdAt: string;
   updatedAt: string;
+  sync: SubmissionSync;
 }
 
 export interface SubmissionDetail extends SubmissionSummary {

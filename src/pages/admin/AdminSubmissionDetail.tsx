@@ -1,7 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Building2, Check, Copy, LoaderCircle, Mail, Phone, Trash2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Building2,
+  Check,
+  Copy,
+  ExternalLink,
+  FileText,
+  ListChecks,
+  LoaderCircle,
+  Mail,
+  Phone,
+  RefreshCw,
+  Send,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -17,8 +31,8 @@ import {
 import { cn } from "@/lib/utils";
 import { adminApi } from "@/lib/briefs/api";
 import { briefToPlainText, formatAnswer, visibleFieldIds } from "@/lib/briefs/logic";
-import type { SubmissionStatus } from "@/lib/briefs/types";
-import { Panel, STATUS_META, STATUS_ORDER, formatDate, ghostButton, primaryButton, textareaClass } from "./ui";
+import type { SubmissionDetail, SubmissionStatus, SubmissionSync } from "@/lib/briefs/types";
+import { Panel, STATUS_META, STATUS_ORDER, SYNC_META, formatDate, ghostButton, primaryButton, textareaClass } from "./ui";
 
 const formatDuration = (seconds: number | null) => {
   if (!seconds) return "—";
@@ -35,6 +49,8 @@ const AdminSubmissionDetail = () => {
   const { data, isLoading, error } = useQuery({
     queryKey: ["admin", "submission", id],
     queryFn: () => adminApi.submission(id),
+    // While the brief is on its way to Flow, keep the card current.
+    refetchInterval: (query) => (query.state.data?.submission.sync.status === "pending" ? 10_000 : false),
   });
   const submission = data?.submission;
   const [notes, setNotes] = useState("");
@@ -65,6 +81,20 @@ const AdminSubmissionDetail = () => {
       refreshLists();
       toast.success("Brief deleted");
       navigate("/admin/submissions");
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const resend = useMutation({
+    mutationFn: () => adminApi.resendToFlowApp(id),
+    onSuccess: ({ sync }) => {
+      queryClient.setQueryData<{ submission: SubmissionDetail }>(["admin", "submission", id], (old) =>
+        old ? { submission: { ...old.submission, sync } } : old,
+      );
+      refreshLists();
+      toast.success("Queued for Flow");
+      // The server sends it right away; pick up the result shortly after.
+      window.setTimeout(() => void queryClient.invalidateQueries({ queryKey: ["admin", "submission", id] }), 2500);
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -231,6 +261,8 @@ const AdminSubmissionDetail = () => {
             </ul>
           </Panel>
 
+          <FlowSyncCard sync={submission.sync} sending={resend.isPending} onSend={() => resend.mutate()} />
+
           <Panel className="p-5">
             <label htmlFor="internal-notes" className="text-xs font-medium text-white/40">
               Internal notes
@@ -265,6 +297,63 @@ const AdminSubmissionDetail = () => {
         </aside>
       </div>
     </div>
+  );
+};
+
+/** Delivery of this brief to the Flow app (the internal app): state, links and a resend button. */
+const FlowSyncCard = ({ sync, sending, onSend }: { sync: SubmissionSync; sending: boolean; onSend: () => void }) => {
+  const meta = SYNC_META[sync.status] ?? SYNC_META[""];
+  const linkButton = cn(ghostButton, "h-9 w-full justify-start");
+  return (
+    <Panel className="p-5">
+      <h2 className="text-xs font-medium text-white/40">Flow</h2>
+      <p className={cn("mt-3 flex items-center gap-2 text-sm font-medium", meta.text)}>
+        <span className={cn("h-1.5 w-1.5 rounded-full", meta.dot, sync.status === "pending" && "animate-pulse")} />
+        {meta.label}
+      </p>
+
+      {sync.status === "sent" && (
+        <>
+          {sync.syncedAt && <p className="mt-1 text-xs text-white/40">{formatDate(sync.syncedAt)}</p>}
+          <div className="mt-3 flex flex-col gap-2">
+            {sync.docUrl && (
+              <a href={sync.docUrl} target="_blank" rel="noopener noreferrer" className={linkButton}>
+                <FileText /> Open brief doc <ExternalLink className="ml-auto opacity-50" />
+              </a>
+            )}
+            {sync.taskUrl && (
+              <a href={sync.taskUrl} target="_blank" rel="noopener noreferrer" className={linkButton}>
+                <ListChecks /> Open task <ExternalLink className="ml-auto opacity-50" />
+              </a>
+            )}
+          </div>
+        </>
+      )}
+
+      {sync.status === "pending" && (
+        <p className="mt-1 text-xs leading-relaxed text-white/45">
+          {sync.attempts > 0
+            ? `Attempt ${sync.attempts}${sync.nextAt ? `, next try at ${formatDate(sync.nextAt)}` : ""}`
+            : "Sending now"}
+          {sync.error && <span className="mt-1 block break-words text-white/35">Last error: {sync.error}</span>}
+        </p>
+      )}
+
+      {sync.status === "failed" && (
+        <>
+          {sync.error && <p className="mt-1 break-words text-xs leading-relaxed text-white/55">{sync.error}</p>}
+          <button type="button" disabled={sending} onClick={onSend} className={cn(primaryButton, "mt-3 h-9 w-full")}>
+            <RefreshCw /> Resend to Flow
+          </button>
+        </>
+      )}
+
+      {sync.status === "" && (
+        <button type="button" disabled={sending} onClick={onSend} className={cn(ghostButton, "mt-3 h-9 w-full")}>
+          <Send /> Send to Flow
+        </button>
+      )}
+    </Panel>
   );
 };
 

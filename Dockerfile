@@ -48,6 +48,7 @@ RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod +x /usr/local/bin/start.sh
 
 # Submissions and form definitions live in SQLite here: mount a persistent volume.
 # Runtime env: ADMIN_PASSWORD (required for /admin), SESSION_SECRET (optional).
+# Flow app delivery (runtime only, never build args or VITE_): FLOW_INTAKE_URL, FLOW_INTAKE_SECRET, PUBLIC_SITE_URL.
 ENV NODE_ENV=production \
   DATA_DIR=/data
 VOLUME /data

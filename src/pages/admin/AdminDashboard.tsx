@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight } from "lucide-react";
 import { adminApi } from "@/lib/briefs/api";
 import { EmptyState, PageHeader, Panel, StatusBadge, timeAgo } from "./ui";
 
@@ -24,6 +24,16 @@ const AdminDashboard = () => {
   return (
     <div>
       <PageHeader title="Dashboard" description="An overview of client briefs across every service." />
+
+      {data && data.syncFailed > 0 && (
+        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-red-400/25 bg-red-400/[0.06] px-5 py-4 text-sm text-red-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>
+            {data.syncFailed === 1 ? "1 brief was" : `${data.syncFailed} briefs were`} not delivered to Flow. Open the brief
+            and use <span className="font-medium">Resend to Flow</span> once the problem is fixed.
+          </p>
+        </div>
+      )}
 
       <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile) => (
