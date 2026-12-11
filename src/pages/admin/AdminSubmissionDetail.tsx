@@ -92,7 +92,7 @@ const AdminSubmissionDetail = () => {
         old ? { submission: { ...old.submission, sync } } : old,
       );
       refreshLists();
-      toast.success("Queued for Flow");
+      toast.success(submission?.sync.status === "pending" ? "Retrying now" : "Queued for Flow");
       // The server sends it right away; pick up the result shortly after.
       window.setTimeout(() => void queryClient.invalidateQueries({ queryKey: ["admin", "submission", id] }), 2500);
     },
@@ -337,6 +337,13 @@ const FlowSyncCard = ({ sync, sending, onSend }: { sync: SubmissionSync; sending
             : "Sending now"}
           {sync.error && <span className="mt-1 block break-words text-white/35">Last error: {sync.error}</span>}
         </p>
+      )}
+
+      {/* A push already failed and is waiting for its next automatic try: let the admin retry now. */}
+      {sync.status === "pending" && sync.attempts > 0 && (
+        <button type="button" disabled={sending} onClick={onSend} className={cn(ghostButton, "mt-3 h-9 w-full")}>
+          <RefreshCw /> Retry now
+        </button>
       )}
 
       {sync.status === "failed" && (
